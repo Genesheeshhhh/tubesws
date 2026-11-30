@@ -1,0 +1,13 @@
+
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?merek (COUNT(?mobil) AS ?jumlah)
+WHERE {
+  ?brand a mb:Manufaktur ;
+         rdfs:label ?merek .
+  OPTIONAL { ?mobil a mb:MobilBekas ; mb:memilikiManufaktur ?brand }
+}
+GROUP BY ?merek
+ORDER BY DESC(?jumlah)

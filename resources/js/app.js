@@ -26,7 +26,7 @@ document.addEventListener('click', (event) => {
 
     gallery.querySelectorAll('[data-gallery-thumb]').forEach((button) => {
         button.setAttribute('aria-current', button === thumbnail ? 'true' : 'false');
-        button.classList.toggle('ring-brand-600', button === thumbnail);
+        button.classList.toggle('ring-accent-500', button === thumbnail);
         button.classList.toggle('ring-transparent', button !== thumbnail);
     });
 });
@@ -81,7 +81,7 @@ if (chatbot) {
         const bubble = document.createElement('div');
         bubble.className = role === 'user'
             ? 'ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-brand-600 px-3.5 py-2.5 text-sm text-white'
-            : 'max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2.5 text-sm leading-relaxed text-slate-700';
+            : 'max-w-[85%] rounded-2xl rounded-bl-sm bg-ice-100 px-3.5 py-2.5 text-sm leading-relaxed text-slate-700';
         bubble.textContent = text;
 
         messages.append(bubble);
@@ -98,7 +98,7 @@ if (chatbot) {
             const item = document.createElement('li');
             const link = document.createElement('a');
             link.href = car.url;
-            link.className = 'flex gap-3 rounded-xl border border-slate-200 bg-white p-2 transition hover:border-brand-300 hover:bg-brand-50';
+            link.className = 'flex gap-3 rounded-xl border border-brand-100 bg-white p-2 transition hover:border-accent-300 hover:bg-accent-50';
 
             const image = document.createElement('img');
             image.src = car.image || placeholder;
@@ -122,7 +122,7 @@ if (chatbot) {
             summary.textContent = car.summary;
 
             const price = document.createElement('p');
-            price.className = 'mt-1 text-sm font-bold text-brand-700';
+            price.className = 'mt-1 text-sm font-bold text-accent-700 tabular-nums';
             price.textContent = car.price;
 
             body.append(title, summary, price);
@@ -156,7 +156,7 @@ if (chatbot) {
             const button = document.createElement('button');
             button.type = 'button';
             button.dataset.chatbotSuggestion = text;
-            button.className = 'chip-brand transition hover:bg-brand-100';
+            button.className = 'chip-brand transition hover:bg-accent-100';
             button.textContent = text;
             suggestions.append(button);
         });
@@ -217,6 +217,20 @@ if (chatbot) {
             input.focus();
         }
     };
+
+    document.querySelectorAll('[data-chatbot-open]').forEach((opener) => {
+        opener.addEventListener('click', () => {
+            const message = opener.dataset.chatbotOpenMessage;
+
+            setOpen(true);
+
+            if (message) {
+                input.value = message;
+            }
+
+            input.focus();
+        });
+    });
 
     toggle.addEventListener('click', () => setOpen(panel.hidden));
 

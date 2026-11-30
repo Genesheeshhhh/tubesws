@@ -14,7 +14,7 @@
            target="_blank" rel="noopener noreferrer">Buka di OpenStreetMap →</a>
     </div>
 
-    <div id="car-map" class="mt-4 h-72 overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+    <div id="car-map" class="mt-4 h-80 overflow-hidden rounded-xl border border-brand-100 bg-ice-100 shadow-sm shadow-brand-950/5"
          role="region" aria-label="Peta lokasi {{ $car->location }}"
          data-location="{{ $car->location }}"
          data-search-suffix="{{ config('maps.search_suffix') }}"
@@ -58,7 +58,15 @@
             const popup = document.createElement('p');
             popup.textContent = locationName;
 
-            const marker = L.marker(fallback).addTo(map).bindPopup(popup);
+            const pin = L.divIcon({
+                className: 'car-map-pin',
+                html: '<span></span>',
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -28],
+            });
+
+            const marker = L.marker(fallback, { icon: pin }).addTo(map).bindPopup(popup);
 
             const place = (coordinates, accurate) => {
                 map.setView(coordinates, accurate ? 14 : zoom);

@@ -13,7 +13,7 @@ Karakteristik utama:
 | Aspek | Kondisi saat ini |
 |---|---|
 | Sumber data katalog | Dataset RDF `TUBESWS` di Fuseki, dibaca lewat SPARQL |
-| Chatbot | Rule-based/offline (`CarChatbot`), tanpa AI/Gemini |
+| Chatbot | Hybrid: Gemini menerjemahkan niat → filter, `CarChatbot` + `CarCatalog` tetap menghitung hasil dari Fuseki; fallback offline tanpa API key |
 | Favorit | Session-only, key `favorit` (bukan tabel DB aktif) |
 | Peta | Leaflet + OpenStreetMap + Nominatim di browser |
 | Frontend | Blade + Tailwind CSS 4 + Vite 8, JavaScript progresif |
@@ -239,7 +239,9 @@ Endpoint eksternal **hanya dipilih berdasarkan key**, bukan URL bebas; URL tidak
 | `app/Services/Fuseki/SparqlResult.php` | Normalisasi hasil `SELECT`/`ASK`/`CONSTRUCT` untuk tampilan |
 | `app/Services/Catalog/CarCatalog.php` | Query + hydrasi + filter + sort + facet + statistik + cache |
 | `app/Services/Catalog/CarListing.php` | Value object readonly: harga, km, tahun, WhatsApp, JSON-LD `Vehicle` |
-| `app/Services/Chatbot/CarChatbot.php` | Intent rule-based, alias merek/transmisi, regex, rekomendasi |
+| `app/Services/Chatbot/CarChatbot.php` | Intent rule-based, alias merek/transmisi, regex, rekomendasi, dan renderer payload hasil |
+| `app/Services/Chatbot/AiChatbot.php` | Jalur hybrid: minta Gemini mengubah teks → filter tervalidasi, lalu tetap memanggil `CarCatalog`; fallback ke aturan bila gagal |
+| `app/Services/Gemini/GeminiClient.php` | HTTP client ke `generateContent` Gemini; hanya menerima JSON `filters` + `answer` |
 | `app/Services/Semantic/OntologyCatalogue.php` | Statistik+kelas+predikat+namespace+triple subjek+Turtle dari Fuseki |
 | `app/Services/Sparql/ExternalSparqlClient.php` | Client GET ke Wikidata/DBpedia dengan timeout & User-Agent |
 | `app/Services/Wikidata/WikidataClient.php` | Ambil label/deskripsi entitas QID untuk detail mobil |
@@ -373,12 +375,12 @@ Tidak ada test untuk auth, listing CRUD, inquiry, atau import command.
 
 Bagian ini penting agar arsitektur tidak tertafsir salah dari README lama.
 
-1. **Chatbot context tidak dipakai server.** JS mengirim `context.page` dan `context.car`, tetapi `ChatbotController` hanya memvalidasi `message` dan `CarChatbot::reply()` hanya menerima string.
+1. **Chatbot context hanya dipakai jalur AI.** JS mengirim `context.page` dan `context.car`; `ChatbotController` meneruskannya ke `AiChatbot` untuk system prompt Gemini. Jalur aturan/offline tetap mengabaikan context.
 2. **Nomor WhatsApp bukan dari data penjual.** `CarListing::whatsappUrl()` memakai satu nomor pusat dari config.
 3. **PostgreSQL masih lebih besar dari yang didokumentasikan.** Model, migrasi, controller auth/listing/inquiry, graph builder, dan command import masih ada, meski tidak terhubung ke route aktif.
 4. **Route favorit mutasi tidak ada di tabel README.** `POST/DELETE /favorit/{car}` sebenarnya aktif.
 5. **View legacy merujuk route yang tidak terdaftar:** `daftar`, `masuk`, `iklan.create`, `iklan.saya`, `iklan.store`, `iklan.edit`, `iklan.destroy`, `iklan.status`, `iklan.foto.destroy`.
-6. **`.env` masih menyimpan variabel Gemini** (`CHATBOT_PROVIDER`, `GEMINI_*`), tetapi tidak ada kode yang membacanya; file `AiChatbot`, `GeminiClient`, dan `config/gemini.php` sudah dihapus.
+6. **Variabel Gemini di `.env` sudah dipakai kembali** (`CHATBOT_PROVIDER`, `GEMINI_*`); `AiChatbot`, `GeminiClient`, dan `config/gemini.php` aktif lagi, tetapi hanya untuk memahami pertanyaan, bukan sumber data.
 7. **`WikidataClient` meng-hardcode endpoint**, mengabaikan `WIKIDATA_SPARQL_URL` yang dipakai konsol SPARQL.
 8. **Beberapa service bersifat inert:** `CarSearch`, `TripleStore`, `TurtleSerializer`, `PredicateCatalogue`, `JsonLdGenerator`, dan parser SPARQL lokal tidak dipanggil aplikasi aktif.
 9. **Cache version key tidak dipakai.** `CarCatalog::forgetCache()` / `OntologyCatalogue::forgetCache()` tidak punya caller; `fuseki:load` memakai `Cache::flush()`.
@@ -389,7 +391,7 @@ Bagian ini penting agar arsitektur tidak tertafsir salah dari README lama.
 
 1. Perbarui `README.md` agar sesuai dengan dokumen ini, terutama chatbot, WhatsApp, dan tabel route.
 2. Hapus atau tandai jelas kode legacy bila tidak direncanakan dipakai, agar tidak membingungkan pengembangan.
-3. Bersihkan variabel `GEMINI_*`/`CHATBOT_PROVIDER` dari `.env` lokal.
+3. Pastikan API key Gemini hanya ada di `.env` lokal dan tidak masuk repository; set `CHATBOT_PROVIDER=rules` bila ingin memaksa chatbot offline.
 4. Gabungkan konfigurasi URL Wikidata agar `WikidataClient` dan konsol SPARQL memakai satu sumber.
 5. Jika auth/listing ingin diaktifkan kembali, daftarkan route yang sudah direferensikan Blade atau ubah view ke route aktif.
 

@@ -35,11 +35,11 @@ Route::get('mobil/{car}', [CarController::class, 'show'])
 
 /*
 |--------------------------------------------------------------------------
-| Asisten katalog
+| Asisten katalog (hybrid)
 |--------------------------------------------------------------------------
 |
-| Pertanyaan diterjemahkan menjadi filter dengan aturan lokal; hasil dan
-| fakta tetap dihitung dari dataset TUBESWS.
+| Gemini opsional menerjemahkan pertanyaan menjadi filter; hasil dan fakta
+| tetap dihitung dari dataset TUBESWS. Tanpa API key, memakai aturan lokal.
 |
 */
 

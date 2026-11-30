@@ -1,0 +1,12 @@
+
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?p ?o ?isIri ?label ?oLabel
+WHERE {
+  <http://www.semanticweb.org/mobil-bekas-medan#Mobil_5> ?p ?o .
+  BIND(isIRI(?o) AS ?isIri)
+  OPTIONAL { ?p rdfs:label ?label }
+  OPTIONAL { ?o rdfs:label ?oLabel }
+}
+ORDER BY ?p

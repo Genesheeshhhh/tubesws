@@ -1,0 +1,23 @@
+
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?mobil ?nama ?merk ?tipe ?harga ?tahun ?kilometer ?lokasi ?gambar
+WHERE {
+  ?mobil a mb:MobilBekas ;
+         rdfs:label ?nama ;
+         mb:orderBaru ?urutan ;
+         mb:memilikiManufaktur ?brand ;
+         mb:namaTipe ?tipe ;
+         mb:hargaNumerik ?harga ;
+         mb:tahunPembuatan ?tahun ;
+         mb:kilometer ?kilometer ;
+         mb:berlokasiDi ?tempat .
+
+  OPTIONAL { ?brand rdfs:label ?merk }
+  OPTIONAL { ?tempat rdfs:label ?lokasi }
+  OPTIONAL { ?mobil mb:gambarURL ?gambar }
+}
+ORDER BY ?urutan
+LIMIT 100

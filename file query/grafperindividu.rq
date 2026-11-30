@@ -1,0 +1,6 @@
+# CONSTRUCT: unduh graf Turtle untuk satu individu (halaman /mobil/{id}.ttl).
+# Cara pakai: ganti IRI di dalam <...> dengan URI mobil lain.
+# Sumber: OntologyCatalogue::subjectTurtle().
+
+CONSTRUCT { <http://www.semanticweb.org/mobil-bekas-medan#Mobil_5> ?p ?o }
+WHERE { <http://www.semanticweb.org/mobil-bekas-medan#Mobil_5> ?p ?o }

@@ -1,0 +1,10 @@
+
+
+SELECT (COUNT(*) AS ?triples)
+       (COUNT(DISTINCT ?s) AS ?subjects)
+       (COUNT(DISTINCT ?p) AS ?predicates)
+       (SUM(IF(isIRI(?o), 1, 0)) AS ?iriObjects)
+       (SUM(IF(isLiteral(?o), 1, 0)) AS ?literalObjects)
+WHERE {
+  ?s ?p ?o .
+}

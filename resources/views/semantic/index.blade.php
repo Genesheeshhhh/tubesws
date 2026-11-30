@@ -37,7 +37,7 @@
         ] as $stat)
             <div class="card p-4">
                 <p class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">{{ $stat['label'] }}</p>
-                <p class="mt-1 text-2xl font-black tracking-tight text-slate-900">{{ number_format($stat['value']) }}</p>
+                <p class="mt-1 text-2xl font-black tracking-tight text-brand-900 tabular-nums">{{ number_format($stat['value']) }}</p>
                 <p class="mt-0.5 text-xs text-slate-500">{{ $stat['note'] }}</p>
             </div>
         @endforeach
@@ -77,7 +77,7 @@
                                             <span class="ml-1 text-[10px] text-slate-400">eksternal</span>
                                         @endunless
                                     </td>
-                                    <td class="px-5 py-2.5 text-right font-semibold text-slate-700">{{ number_format($class['instances']) }}</td>
+                                    <td class="px-5 py-2.5 text-right font-semibold text-slate-700 tabular-nums">{{ number_format($class['instances']) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

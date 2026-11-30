@@ -1,0 +1,41 @@
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?nama ?merk ?tipe ?jenis ?transmisi ?penggerak ?bahanBakar ?lokasi
+       ?hargaTeks ?harga ?tahun ?kilometer ?tanggalPosting ?gambar
+       ?cicilan ?tenor ?uangMuka ?diskon ?garansi ?testDrive
+       ?jasaPerawatan ?fiturBooking ?statusPenjual
+WHERE {
+  mb:Mobil_5 a mb:MobilBekas ;
+             rdfs:label ?nama ;
+             mb:memilikiManufaktur ?brand ;
+             mb:namaTipe ?tipe ;
+             mb:memilikiJenisMobil ?bodyType ;
+             mb:memilikiTransmisi ?transmisiObj ;
+             mb:memilikiPenggerak ?drivetrain ;
+             mb:memilikiBahanBakar ?fuel ;
+             mb:berlokasiDi ?tempat ;
+             mb:hargaTeks ?hargaTeks ;
+             mb:hargaNumerik ?harga ;
+             mb:tahunPembuatan ?tahun ;
+             mb:kilometer ?kilometer ;
+             mb:tanggalPosting ?tanggalPosting .
+
+  OPTIONAL { ?brand rdfs:label ?merk }
+  OPTIONAL { ?bodyType rdfs:label ?jenis }
+  OPTIONAL { ?transmisiObj rdfs:label ?transmisi }
+  OPTIONAL { ?drivetrain rdfs:label ?penggerak }
+  OPTIONAL { ?fuel rdfs:label ?bahanBakar }
+  OPTIONAL { ?tempat rdfs:label ?lokasi }
+  OPTIONAL { mb:Mobil_5 mb:gambarURL ?gambar }
+  OPTIONAL { mb:Mobil_5 mb:cicilan ?cicilan }
+  OPTIONAL { mb:Mobil_5 mb:jangkaWaktu ?tenor }
+  OPTIONAL { mb:Mobil_5 mb:uangMuka ?uangMuka }
+  OPTIONAL { mb:Mobil_5 mb:diskon ?diskon }
+  OPTIONAL { mb:Mobil_5 mb:garansi ?garansi }
+  OPTIONAL { mb:Mobil_5 mb:testDrive ?testDrive }
+  OPTIONAL { mb:Mobil_5 mb:jasaPerawatan ?jasaPerawatan }
+  OPTIONAL { mb:Mobil_5 mb:fiturBooking ?fiturBooking }
+  OPTIONAL { mb:Mobil_5 mb:statusPenjual ?statusPenjual }
+}

@@ -1,0 +1,10 @@
+
+PREFIX dbo: <http://dbpedia.org/ontology/>
+
+SELECT ?car ?abstract
+WHERE {
+  ?car a dbo:Automobile ;
+       dbo:abstract ?abstract .
+  FILTER(LANG(?abstract) = "en")
+}
+LIMIT 10

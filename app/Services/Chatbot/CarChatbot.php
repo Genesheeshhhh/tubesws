@@ -54,6 +54,15 @@ class CarChatbot
         'uang muka', 'down payment',
     ];
 
+    /** @var list<string> */
+    private const DETAIL = [
+        'detail', 'detailnya', 'spesifikasi', 'spesifikasinya', 'spesifikasi mobil',
+        'spek', 'spec', 'ceritakan', 'ceritakannya', 'cerita', 'jelaskan',
+        'jelaskannya', 'informasi', 'informasinya', 'info', 'infonya',
+        'tentang mobil ini', 'seperti apa', 'bagaimana mobil ini',
+        'kondisi mobil ini', 'kelebihan', 'kekurangan',
+    ];
+
     /** @var array<string, list<string>> */
     private const SORTS = [
         'harga_terendah' => ['termurah', 'paling murah', 'harga terendah', 'murah'],
@@ -127,6 +136,104 @@ class CarChatbot
         }
 
         return $this->searchReply($text, $regexPattern);
+    }
+
+    /**
+     * Whether the visitor is asking about the listing they are currently
+     * viewing. Used by the hybrid assistant to switch to a grounded narrative.
+     */
+    public function isDetailIntent(string $message): bool
+    {
+        $text = ' '.(string) preg_replace('/[^\pL\pN]+/u', ' ', mb_strtolower($message)).' ';
+
+        foreach (self::DETAIL as $needle) {
+            if (str_contains($text, ' '.$needle.' ')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Describe one grounded listing. The optional prose comes from Gemini, but
+     * every number and feature is taken from CarListing so the AI cannot invent
+     * a price, year, mileage or warranty.
+     *
+     * @return array{reply: string, cars: list<array<string, mixed>>, filters: array<string, mixed>, url: ?string, suggestions: list<string>}
+     */
+    public function carDetailReply(CarListing $car, string $answer = ''): array
+    {
+        $traits = array_filter([
+            $car->bodyType,
+            $car->transmission,
+            $car->fuel !== '' ? 'bahan bakar '.$car->fuel : null,
+            $car->drivetrain !== '' ? 'penggerak '.$car->drivetrain : null,
+        ]);
+
+        $financing = [];
+        $benefits = [];
+        $discount = $car->discountLabel();
+
+        if (filled($discount)) {
+            $benefits[] = $discount;
+        }
+
+        if ($car->hasFinancing()) {
+            $installment = 'cicilan '.$car->installmentLabel();
+
+            if (filled($car->termLabel())) {
+                $installment .= ' ('.$car->termLabel().')';
+            }
+
+            $financing[] = $installment;
+        }
+
+        $downPayment = $car->downPaymentLabel();
+
+        if (filled($downPayment)) {
+            $financing[] = 'DP '.$downPayment;
+        }
+
+        foreach ($car->perks() as $perk) {
+            $benefits[] = $perk['value'];
+        }
+
+        $prefix = trim($answer) === ''
+            ? ''
+            : rtrim(trim($answer), " \t\n\r\0\x0B.").'. ';
+
+        $reply = $prefix.$car->label;
+
+        if ($traits !== []) {
+            $reply .= ' — '.implode(', ', $traits);
+        }
+
+        $reply .= '. Harga '.$car->priceLabel().' di '.$car->location
+            .', kilometer '.$car->mileageLabel().'.';
+
+        if ($financing !== []) {
+            $reply .= ' Tersedia '.implode(' dan ', $financing).'.';
+        }
+
+        if ($benefits !== []) {
+            $reply .= ' Keuntungan lain: '.implode(', ', $benefits).'.';
+        }
+
+        $reply .= ' Iklan ditayangkan '.$car->postedLabel().'.';
+
+        return $this->payload(
+            $reply,
+            [$this->carPayload($car)],
+            $this->emptyFilters(),
+            route('mobil.show', ['car' => $car->id]),
+            [
+                'Ceritakan detail mobil ini',
+                'Apa saja spesifikasinya?',
+                'Berapa cicilannya?',
+                'Bandingkan dengan mobil lain',
+            ],
+        );
     }
 
     /**

@@ -1,0 +1,14 @@
+
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?nama ?harga ?tahun
+WHERE {
+  ?mobil a mb:MobilBekas ;
+         rdfs:label ?nama ;
+         mb:hargaNumerik ?harga ;
+         mb:tahunPembuatan ?tahun .
+}
+ORDER BY ASC(?harga)
+LIMIT 10

@@ -1,0 +1,28 @@
+
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?mobil ?nama ?merk ?tipe ?harga ?tahun ?lokasi
+WHERE {
+  ?mobil a mb:MobilBekas ;
+         rdfs:label ?nama ;
+         mb:memilikiManufaktur ?brand ;
+         mb:namaTipe ?tipe ;
+         mb:hargaNumerik ?harga ;
+         mb:tahunPembuatan ?tahun ;
+         mb:berlokasiDi ?tempat .
+
+  OPTIONAL { ?brand rdfs:label ?merk }
+  OPTIONAL { ?tempat rdfs:label ?lokasi }
+
+  BIND(LCASE("avanza") AS ?kataKunci)
+  FILTER(
+    CONTAINS(LCASE(?nama), ?kataKunci)
+    || CONTAINS(LCASE(COALESCE(?tipe, "")), ?kataKunci)
+    || CONTAINS(LCASE(COALESCE(?merk, "")), ?kataKunci)
+    || CONTAINS(LCASE(COALESCE(?lokasi, "")), ?kataKunci)
+  )
+}
+ORDER BY DESC(?harga)
+LIMIT 50

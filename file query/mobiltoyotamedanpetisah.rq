@@ -1,0 +1,15 @@
+
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?nama ?harga
+WHERE {
+  ?mobil a mb:MobilBekas ;
+         rdfs:label ?nama ;
+         mb:hargaNumerik ?harga ;
+         mb:memilikiManufaktur mb:Manufaktur_Toyota ;
+         mb:berlokasiDi mb:Lokasi_Medan_Petisah .
+}
+ORDER BY ?harga
+LIMIT 25

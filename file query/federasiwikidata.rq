@@ -1,0 +1,18 @@
+
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?merek ?label
+WHERE {
+  ?mobil a mb:MobilBekas ;
+         mb:memilikiManufaktur ?brand .
+  ?brand rdfs:label ?merek ;
+         owl:sameAs ?wikidata .
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wikidata rdfs:label ?label .
+    FILTER(LANG(?label) = "en")
+  }
+}
+LIMIT 10

@@ -14,7 +14,7 @@
 
     <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Favorit Anda</h1>
+            <h1 class="text-2xl font-black tracking-tight text-brand-950 sm:text-3xl">Favorit Anda</h1>
             <p class="prose-note mt-1">
                 {{ number_format($cars->count()) }} mobil tersimpan di peramban ini. Daftar favorit tersimpan selama sesi Anda masih aktif.
             </p>
@@ -30,7 +30,7 @@
             <a href="{{ route('mobil.index') }}" class="btn-primary mt-5">Cari mobil sekarang</a>
         </div>
     @else
-        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             @foreach ($cars as $car)
                 <x-car-card :car="$car" />
             @endforeach

@@ -164,11 +164,11 @@
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[290px_minmax(0,1fr)]">
         <aside aria-label="Filter katalog">
-            <form method="GET" action="{{ route('mobil.index') }}" class="card filter-scroll sticky top-24 max-h-[calc(100vh-7rem)] space-y-5 overflow-y-auto p-5">
+            <form id="filter" method="GET" action="{{ route('mobil.index') }}" class="card filter-scroll sticky top-24 max-h-[calc(100vh-7rem)] space-y-5 overflow-y-auto p-5">
                 <input type="hidden" name="sort" value="{{ $filters['sort'] ?? 'terbaru' }}">
 
                 <div class="flex items-center justify-between">
-                    <h2 class="text-base font-bold text-slate-900">Filter</h2>
+                    <h2 class="text-base font-bold text-brand-950">Filter</h2>
                     @if ($activeCount > 0)
                         <a href="{{ route('mobil.index', ['sort' => $filters['sort'] ?? 'terbaru']) }}" class="text-xs font-semibold text-brand-700 hover:underline">Bersihkan</a>
                     @endif
@@ -178,7 +178,7 @@
                     <label for="filter-q" class="label">Kata kunci</label>
                     <input id="filter-q" name="q" type="search" value="{{ $filters['q'] ?? '' }}" placeholder="Avanza, Toyota, Petisah…" class="field">
                     <label class="mt-2 flex cursor-pointer items-center gap-2 text-xs text-slate-600">
-                        <input id="filter-regex" type="checkbox" name="regex" value="1" @checked(($filters['regex'] ?? false) || ($filters['regex_error'] ?? false)) class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" data-autosubmit>
+                        <input id="filter-regex" type="checkbox" name="regex" value="1" @checked(($filters['regex'] ?? false) || ($filters['regex_error'] ?? false)) class="h-4 w-4 rounded border-brand-200 text-accent-600 focus:ring-accent-500" data-autosubmit>
                         Gunakan regex (pola pencarian)
                     </label>
                     @if ($filters['regex'] ?? false)
@@ -209,12 +209,12 @@
                 <fieldset class="space-y-2">
                     <legend class="label">Kondisi data</legend>
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
-                        <input type="checkbox" name="with_financing" value="1" @checked($filters['with_financing'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" data-autosubmit>
+                        <input type="checkbox" name="with_financing" value="1" @checked($filters['with_financing'] ?? false) class="h-4 w-4 rounded border-brand-200 text-accent-600 focus:ring-accent-500" data-autosubmit>
                         Hanya yang bisa dicicil
                         <span class="ml-auto text-xs text-slate-400">{{ $facets['with_financing'] }}</span>
                     </label>
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
-                        <input type="checkbox" name="with_image" value="1" @checked($filters['with_image'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" data-autosubmit>
+                        <input type="checkbox" name="with_image" value="1" @checked($filters['with_image'] ?? false) class="h-4 w-4 rounded border-brand-200 text-accent-600 focus:ring-accent-500" data-autosubmit>
                         Hanya yang ada foto
                         <span class="ml-auto text-xs text-slate-400">{{ $facets['with_image'] }}</span>
                     </label>
@@ -232,8 +232,8 @@
 
                 <div class="filter-scroll mt-2 max-h-64 space-y-1.5 overflow-y-auto pr-1">
                     @foreach ($facets[$key] as $facet)
-                        <label class="flex cursor-pointer items-center gap-2 rounded-lg px-1 py-1 text-sm text-slate-700 hover:bg-slate-50">
-                            <input type="checkbox" name="{{ $key }}[]" value="{{ $facet['value'] }}" @checked($facet['selected']) class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" data-autosubmit>
+                        <label class="flex cursor-pointer items-center gap-2 rounded-lg px-1 py-1 text-sm text-slate-700 hover:bg-accent-50">
+                            <input type="checkbox" name="{{ $key }}[]" value="{{ $facet['value'] }}" @checked($facet['selected']) class="h-4 w-4 rounded border-brand-200 text-accent-600 focus:ring-accent-500" data-autosubmit>
 
                             <span class="min-w-0 flex-1 truncate">{{ $facet['label'] }}</span>
 
@@ -266,7 +266,7 @@
                     <a href="{{ route('mobil.index') }}" class="btn-primary mt-5">Reset semua filter</a>
                 </div>
             @else
-                <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                     @foreach ($cars as $car)
                         <x-car-card :car="$car" />
                     @endforeach

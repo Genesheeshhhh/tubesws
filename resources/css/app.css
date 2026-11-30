@@ -4,35 +4,49 @@
 @source '../../storage/framework/views/*.php';
 
 /*
-| The palette is defined once here and consumed as Tailwind utilities
-| (bg-brand-600, text-brand-50) plus a handful of component classes for the
-| repeated card and button shapes, so a colour change stays in one file.
+| Palet biru didefinisikan sekali di sini. `brand` adalah navy/cobalt untuk
+| struktur dan CTA, `accent` adalah biru electric untuk interaksi dan sorotan,
+| sedangkan `ice` adalah latar netral terang.
 */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --color-brand-50: oklch(0.97 0.02 240);
-    --color-brand-100: oklch(0.93 0.05 240);
-    --color-brand-200: oklch(0.86 0.08 242);
-    --color-brand-300: oklch(0.77 0.12 244);
-    --color-brand-400: oklch(0.68 0.16 246);
-    --color-brand-500: oklch(0.6 0.18 248);
-    --color-brand-600: oklch(0.52 0.18 250);
-    --color-brand-700: oklch(0.45 0.16 252);
-    --color-brand-800: oklch(0.38 0.13 254);
-    --color-brand-900: oklch(0.32 0.1 256);
-    --color-brand-950: oklch(0.23 0.07 258);
+    --color-brand-50: oklch(0.97 0.015 245);
+    --color-brand-100: oklch(0.94 0.035 245);
+    --color-brand-200: oklch(0.87 0.07 246);
+    --color-brand-300: oklch(0.78 0.11 248);
+    --color-brand-400: oklch(0.69 0.15 250);
+    --color-brand-500: oklch(0.61 0.18 252);
+    --color-brand-600: oklch(0.53 0.19 254);
+    --color-brand-700: oklch(0.46 0.17 256);
+    --color-brand-800: oklch(0.38 0.14 258);
+    --color-brand-900: oklch(0.31 0.10 260);
+    --color-brand-950: oklch(0.22 0.06 262);
+
+    --color-accent-50: oklch(0.97 0.02 225);
+    --color-accent-100: oklch(0.93 0.05 227);
+    --color-accent-200: oklch(0.86 0.09 230);
+    --color-accent-300: oklch(0.78 0.13 234);
+    --color-accent-400: oklch(0.72 0.16 238);
+    --color-accent-500: oklch(0.65 0.18 242);
+    --color-accent-600: oklch(0.58 0.17 246);
+    --color-accent-700: oklch(0.50 0.15 250);
+    --color-accent-800: oklch(0.43 0.13 252);
+    --color-accent-900: oklch(0.36 0.10 254);
+
+    --color-ice-50: oklch(0.985 0.006 240);
+    --color-ice-100: oklch(0.965 0.012 240);
+    --color-ice-200: oklch(0.93 0.018 242);
 }
 
 /*
-| `btn` and `chip` are declared as utilities rather than plain component
-| classes because the variants below compose them with @apply, which Tailwind
-| only resolves for real utilities.
+| `btn` dan `chip` dideklarasikan sebagai utility agar bisa dikomposisikan
+| dengan @apply pada komponen di bawah.
 */
 @utility btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
-        transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600
+        transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600
         disabled:cursor-not-allowed disabled:opacity-60;
 }
 
@@ -42,19 +56,22 @@
 
 @layer components {
     .card {
-        @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+        @apply rounded-2xl border border-brand-100 bg-white shadow-sm shadow-brand-950/5
+            transition-shadow hover:shadow-md hover:shadow-brand-950/10;
     }
 
     .btn-primary {
-        @apply btn bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-700;
+        @apply btn bg-brand-700 text-white shadow-sm shadow-brand-900/20 hover:bg-brand-800
+            focus-visible:outline-brand-800;
     }
 
     .btn-secondary {
-        @apply btn border border-slate-300 bg-white text-slate-700 hover:border-brand-400 hover:text-brand-700;
+        @apply btn border border-brand-200 bg-white text-brand-800 hover:border-accent-400
+            hover:bg-accent-50 hover:text-accent-700;
     }
 
     .btn-ghost {
-        @apply btn text-slate-600 hover:bg-brand-50 hover:text-brand-700;
+        @apply btn text-brand-700 hover:bg-accent-50 hover:text-accent-700;
     }
 
     .btn-danger {
@@ -63,8 +80,8 @@
     }
 
     .field {
-        @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900
-            placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-200
+        @apply w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-sm text-slate-900
+            placeholder:text-slate-400 focus:border-accent-500 focus:ring-2 focus:ring-accent-200
             focus:outline-none;
     }
 
@@ -73,11 +90,15 @@
     }
 
     .chip-neutral {
-        @apply chip bg-slate-100 text-slate-700;
+        @apply chip bg-ice-100 text-slate-700;
     }
 
     .chip-brand {
-        @apply chip bg-brand-50 text-brand-700 ring-1 ring-brand-200;
+        @apply chip bg-accent-50 text-accent-700 ring-1 ring-accent-200;
+    }
+
+    .chip-promotion {
+        @apply chip bg-accent-600 text-white shadow-sm shadow-accent-900/20;
     }
 
     .chip-verified {
@@ -89,7 +110,7 @@
     }
 
     .chip-active {
-        @apply chip bg-brand-600 text-white ring-1 ring-brand-700;
+        @apply chip bg-brand-700 text-white ring-1 ring-brand-800;
     }
 
     .prose-note {
@@ -97,7 +118,7 @@
     }
 }
 
-/* The gallery swaps the visible photo without re-rendering the page. */
+/* Galeri: gambar yang tidak aktif disembunyikan tanpa render ulang halaman. */
 .gallery-image[hidden] {
     display: none;
 }
@@ -105,7 +126,7 @@
 .chat-scroll,
 .filter-scroll {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-brand-300) transparent;
+    scrollbar-color: var(--color-accent-300) transparent;
     scrollbar-gutter: stable;
 }
 
@@ -123,11 +144,36 @@
 .filter-scroll::-webkit-scrollbar-thumb {
     border: 2px solid transparent;
     border-radius: 9999px;
-    background-color: var(--color-brand-300);
+    background-color: var(--color-accent-300);
     background-clip: content-box;
 }
 
 .chat-scroll::-webkit-scrollbar-thumb:hover,
 .filter-scroll::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-brand-500);
+    background-color: var(--color-accent-500);
+}
+
+/* Pin peta mengikuti palet biru aplikasi. */
+.car-map-pin {
+    background: transparent;
+    border: 0;
+}
+
+.car-map-pin > span {
+    display: grid;
+    height: 2rem;
+    width: 2rem;
+    place-items: center;
+    border: 4px solid white;
+    border-radius: 9999px;
+    background: var(--color-brand-700);
+    box-shadow: 0 8px 18px rgb(30 58 138 / 0.35);
+}
+
+.car-map-pin > span::after {
+    content: '';
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-accent-300);
 }

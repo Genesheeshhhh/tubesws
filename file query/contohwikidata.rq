@@ -1,0 +1,15 @@
+
+
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+
+SELECT ?item ?itemLabel
+WHERE {
+  ?item wdt:P31 wd:Q42889 .
+  SERVICE wikibase:label {
+    bd:serviceParam wikibase:language "id,en" .
+  }
+}
+LIMIT 10

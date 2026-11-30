@@ -1,0 +1,12 @@
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?lokasi (COUNT(?mobil) AS ?jumlah)
+WHERE {
+  ?tempat a mb:Lokasi ;
+          rdfs:label ?lokasi .
+  OPTIONAL { ?mobil a mb:MobilBekas ; mb:berlokasiDi ?tempat }
+}
+GROUP BY ?lokasi
+ORDER BY DESC(?jumlah)

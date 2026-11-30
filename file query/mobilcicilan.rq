@@ -1,0 +1,14 @@
+
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?nama ?cicilan ?tenor ?dp
+WHERE {
+  ?mobil a mb:MobilBekas ;
+         rdfs:label ?nama ;
+         mb:cicilan ?cicilan .
+  OPTIONAL { ?mobil mb:jangkaWaktu ?tenor }
+  OPTIONAL { ?mobil mb:uangMuka ?dp }
+}
+LIMIT 25

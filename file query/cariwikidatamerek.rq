@@ -1,0 +1,25 @@
+
+
+PREFIX mb: <http://www.semanticweb.org/mobil-bekas-medan#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?wikidata
+WHERE {
+  ?brand a mb:Manufaktur ;
+         rdfs:label ?brandLabel .
+
+  BIND("Toyota" AS ?namaMerek)
+  FILTER(LCASE(STR(?brandLabel)) = LCASE(?namaMerek))
+
+  {
+    ?brand owl:sameAs ?wikidata .
+  }
+  UNION
+  {
+    ?brand rdfs:seeAlso ?wikidata .
+  }
+
+  FILTER(STRSTARTS(STR(?wikidata), "http://www.wikidata.org/entity/"))
+}
+LIMIT 1
