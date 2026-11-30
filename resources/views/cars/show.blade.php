@@ -5,12 +5,12 @@
 @section('og-title', $car->label.' — '.$car->priceLabel())
 @section('og-description', $car->summary().'. '.$car->label.' di '.$car->location.' seharga '.$car->priceLabel().'.')
 @section('og-url', $car->uri)
-@section('og-image', $car->imageUrl ?: asset('images/car-placeholder.svg'))
+@section('og-image', $car->imageUrl ?: asset('images/car-placeholder-gemini.jpg'))
 
 @section('konten')
     @php
         $isFavorite = in_array($car->id, session('favorit', []), true);
-        $placeholder = asset('images/car-placeholder.svg');
+        $placeholder = asset('images/car-placeholder-gemini.jpg');
         $image = filled($car->imageUrl) ? $car->imageUrl : $placeholder;
         $whatsappUrl = $car->whatsappUrl(route('mobil.show', ['car' => $car->id]));
     @endphp

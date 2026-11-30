@@ -14,6 +14,11 @@ class HomeController extends Controller
 
         $latest = $cars->sortByDesc('postedAt')->take(8)->values();
 
+        $carouselCars = $cars
+            ->sortByDesc('postedAt')
+            ->take(6)
+            ->values();
+
         $featured = $cars
             ->filter(fn ($car): bool => filled($car->imageUrl) && $car->hasFinancing())
             ->sortByDesc('postedAt')
@@ -28,6 +33,7 @@ class HomeController extends Controller
 
         return view('home', [
             'latest' => $latest,
+            'carouselCars' => $carouselCars,
             'featured' => $featured,
             'financing' => $financing,
             'statistics' => $catalog->statistics(),

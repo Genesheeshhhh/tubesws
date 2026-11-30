@@ -2,7 +2,7 @@
 
 @php
     $isFavorite = in_array($car->id, session('favorit', []), true);
-    $placeholder = asset('images/car-placeholder.svg');
+    $placeholder = asset('images/car-placeholder-gemini.jpg');
     $image = filled($car->imageUrl) ? $car->imageUrl : $placeholder;
 @endphp
 

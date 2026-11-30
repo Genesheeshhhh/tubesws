@@ -16,7 +16,18 @@ class HomePageTest extends TestCase
         $this->get(route('beranda'))
             ->assertOk()
             ->assertSee('BMW 318i (1996)')
-            ->assertSee('iklan aktif di Medan');
+            ->assertSee('Filter')
+            ->assertSee('Semua merek')
+            ->assertSee('Foto mobil pilihan')
+            ->assertSee('https://example.test/bmw.jpg')
+            ->assertSee(route('mobil.show', ['car' => 'Mobil_5']), false)
+            ->assertSee(route('mobil.show', ['car' => 'Mobil_6']), false)
+            ->assertSee('Foto mobil sebelumnya')
+            ->assertSee('Foto mobil berikutnya')
+            ->assertSee('images/car-placeholder-gemini.jpg')
+            ->assertDontSee('iklan aktif di Medan')
+            ->assertDontSee('Iklan aktif')
+            ->assertDontSee('Harga tertinggi');
     }
 
     public function test_the_home_page_reports_catalogue_totals(): void

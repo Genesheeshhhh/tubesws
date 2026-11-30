@@ -88,6 +88,80 @@ document.querySelectorAll('[data-autosubmit]').forEach((input) => {
     input.addEventListener('change', () => input.form?.requestSubmit());
 });
 
+document.querySelectorAll('[data-home-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector('[data-carousel-track]');
+    const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+
+    if (!track || slides.length < 2) {
+        return;
+    }
+
+    const stop = () => {
+        window.clearInterval(timer);
+    };
+
+    const currentSlideIndex = () => {
+        const maxScrollLeft = track.scrollWidth - track.clientWidth;
+
+        if (maxScrollLeft > 0 && track.scrollLeft >= maxScrollLeft - 1) {
+            return slides.length - 1;
+        }
+
+        const trackLeft = track.getBoundingClientRect().left;
+
+        return slides.reduce((closestIndex, slide, index) => {
+            const currentLeft = slides[closestIndex].getBoundingClientRect().left - trackLeft + track.scrollLeft;
+            const nextLeft = slide.getBoundingClientRect().left - trackLeft + track.scrollLeft;
+            const currentDistance = Math.abs(currentLeft - track.scrollLeft);
+            const nextDistance = Math.abs(nextLeft - track.scrollLeft);
+
+            return nextDistance < currentDistance ? index : closestIndex;
+        }, 0);
+    };
+
+    const slideOffset = (slide) => slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+
+    const start = () => {
+        stop();
+
+        if (reducedMotion.matches || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) {
+            return;
+        }
+
+        timer = window.setInterval(() => {
+            const nextSlide = slides[(currentSlideIndex() + 1) % slides.length];
+
+            track.scrollTo({ left: slideOffset(nextSlide), behavior: 'smooth' });
+        }, 4000);
+    };
+
+    const move = (direction) => {
+        stop();
+        const nextIndex = (currentSlideIndex() + direction + slides.length) % slides.length;
+
+        track.scrollTo({ left: slideOffset(slides[nextIndex]), behavior: 'smooth' });
+    };
+
+    carousel.querySelector('[data-carousel-move="previous"]')?.addEventListener('click', () => move(-1));
+    carousel.querySelector('[data-carousel-move="next"]')?.addEventListener('click', () => move(1));
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', (event) => {
+        if (!carousel.contains(event.relatedTarget)) {
+            start();
+        }
+    });
+    track.addEventListener('pointerdown', stop);
+    track.addEventListener('pointerup', () => window.setTimeout(start, 5000));
+    track.addEventListener('pointercancel', start);
+    document.addEventListener('visibilitychange', start);
+    reducedMotion.addEventListener('change', start);
+    start();
+});
+
 // SPARQL editor: Ctrl/Cmd + Enter runs the query without reaching for the mouse.
 document.querySelectorAll('textarea[name="query"]').forEach((editor) => {
     editor.addEventListener('keydown', (event) => {

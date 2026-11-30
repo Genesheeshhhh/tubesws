@@ -343,6 +343,14 @@
     transition: transform 120ms linear;
 }
 
+.home-carousel-track {
+    scrollbar-width: none;
+}
+
+.home-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
@@ -350,6 +358,10 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
     html {
+        scroll-behavior: auto;
+    }
+
+    .home-carousel-track {
         scroll-behavior: auto;
     }
 

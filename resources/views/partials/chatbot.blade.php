@@ -19,7 +19,7 @@
 @endphp
 
 {{-- Leaflet panes use z-index 400-800, so the assistant must sit above them. --}}
-<div data-chatbot data-placeholder="{{ asset('images/car-placeholder.svg') }}"
+<div data-chatbot data-placeholder="{{ asset('images/car-placeholder-gemini.jpg') }}"
     data-chatbot-car="{{ request()->route('car') ?? '' }}"
     class="fixed inset-x-4 bottom-4 z-[1000] flex flex-col items-end gap-3 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[27rem]">
     <section id="asisten-panel" data-chatbot-panel aria-labelledby="asisten-title" hidden

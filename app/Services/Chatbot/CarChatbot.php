@@ -474,7 +474,7 @@ class CarChatbot
             'summary' => $car->summary(),
             'location' => $car->location,
             'installment' => $car->installmentLabel(),
-            'image' => filled($car->imageUrl) ? $car->imageUrl : asset('images/car-placeholder.svg'),
+            'image' => filled($car->imageUrl) ? $car->imageUrl : asset('images/car-placeholder-gemini.jpg'),
             'url' => route('mobil.show', ['car' => $car->id]),
         ];
     }

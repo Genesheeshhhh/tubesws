@@ -24,7 +24,7 @@
     <meta property="og:title" content="@yield('og-title', config('semantic.name'))">
     <meta property="og:description" content="@yield('og-description', $description)">
     <meta property="og:url" content="@yield('og-url', url()->current())">
-    <meta property="og:image" content="@yield('og-image', asset('images/car-placeholder.svg'))">
+    <meta property="og:image" content="@yield('og-image', asset('images/car-placeholder-gemini.jpg'))">
     <meta property="og:locale" content="id_ID">
 
     @foreach (($jsonLd ?? []) as $graph)
