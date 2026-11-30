@@ -79,15 +79,6 @@
                             class="field min-w-0 flex-1 border-white/15 bg-white/10 text-white placeholder:text-brand-200 focus:border-accent-300 focus:ring-accent-500/40 sm:w-64">
                         <button type="submit" class="btn shrink-0 bg-accent-500 px-4 text-white hover:bg-accent-400">Cari</button>
                     </form>
-
-                    <button type="button" data-chatbot-open
-                        class="btn shrink-0 border border-white/20 bg-white/10 px-3 text-white hover:bg-white/20"
-                        aria-label="Buka asisten mobil">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 2 1.2-4.1A8.5 8.5 0 1 1 21 12Z" stroke-linejoin="round"></path>
-                        </svg>
-                        <span class="hidden lg:inline">Asisten</span>
-                    </button>
                 </div>
             </div>
         </div>
