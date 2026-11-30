@@ -1,120 +1,215 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+@layer base {
+    body {
+        background-color: var(--color-brand-50);
+        background-image:
+            radial-gradient(55rem 38rem at 108% -12%, rgb(56 189 248 / 0.18), transparent 62%),
+            radial-gradient(45rem 34rem at -12% 18%, rgb(125 211 252 / 0.22), transparent 64%),
+            linear-gradient(rgb(14 165 233 / 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(14 165 233 / 0.035) 1px, transparent 1px);
+        background-size: auto, auto, 44px 44px, 44px 44px;
+        background-attachment: fixed;
+        color: var(--color-brand-950);
+    }
+
+    h1, h2 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    ::selection {
+        background: var(--color-gold-200);
+        color: var(--color-brand-950);
+    }
+
+    a {
+        text-decoration-color: var(--color-gold-400);
+        text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+        outline-color: var(--color-gold-500);
+    }
+}
+
 /*
-| Palet biru didefinisikan sekali di sini. `brand` adalah navy/cobalt untuk
-| struktur dan CTA, `accent` adalah biru electric untuk interaksi dan sorotan,
-| sedangkan `ice` adalah latar netral terang.
-*/
+ | Mokas Design System — "Sky Atelier"
+ | Biru muda + azure + optical glass. Token didefinisikan sekali di
+ | sini supaya setiap halaman berbicara dengan bahasa visual yang sama.
+ */
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 
-    --color-brand-50: oklch(0.97 0.015 245);
-    --color-brand-100: oklch(0.94 0.035 245);
-    --color-brand-200: oklch(0.87 0.07 246);
-    --color-brand-300: oklch(0.78 0.11 248);
-    --color-brand-400: oklch(0.69 0.15 250);
-    --color-brand-500: oklch(0.61 0.18 252);
-    --color-brand-600: oklch(0.53 0.19 254);
-    --color-brand-700: oklch(0.46 0.17 256);
-    --color-brand-800: oklch(0.38 0.14 258);
-    --color-brand-900: oklch(0.31 0.10 260);
-    --color-brand-950: oklch(0.22 0.06 262);
+    --color-brand-50: oklch(0.97 0.018 230);
+    --color-brand-100: oklch(0.93 0.035 228);
+    --color-brand-200: oklch(0.87 0.065 226);
+    --color-brand-300: oklch(0.8 0.1 224);
+    --color-brand-400: oklch(0.72 0.13 222);
+    --color-brand-500: oklch(0.64 0.15 220);
+    --color-brand-600: oklch(0.56 0.15 218);
+    --color-brand-700: oklch(0.48 0.13 216);
+    --color-brand-800: oklch(0.4 0.1 214);
+    --color-brand-900: oklch(0.32 0.075 212);
+    --color-brand-950: oklch(0.22 0.055 210);
 
     --color-accent-50: oklch(0.97 0.02 225);
     --color-accent-100: oklch(0.93 0.05 227);
     --color-accent-200: oklch(0.86 0.09 230);
-    --color-accent-300: oklch(0.78 0.13 234);
-    --color-accent-400: oklch(0.72 0.16 238);
-    --color-accent-500: oklch(0.65 0.18 242);
-    --color-accent-600: oklch(0.58 0.17 246);
-    --color-accent-700: oklch(0.50 0.15 250);
-    --color-accent-800: oklch(0.43 0.13 252);
-    --color-accent-900: oklch(0.36 0.10 254);
+    --color-accent-300: oklch(0.8 0.1 234);
+    --color-accent-400: oklch(0.72 0.14 238);
+    --color-accent-500: oklch(0.64 0.17 242);
+    --color-accent-600: oklch(0.56 0.16 248);
+    --color-accent-700: oklch(0.48 0.14 252);
+    --color-accent-800: oklch(0.4 0.11 254);
+    --color-accent-900: oklch(0.33 0.08 256);
 
-    --color-ice-50: oklch(0.985 0.006 240);
-    --color-ice-100: oklch(0.965 0.012 240);
-    --color-ice-200: oklch(0.93 0.018 242);
+    --color-gold-50: oklch(0.98 0.012 215);
+    --color-gold-100: oklch(0.95 0.028 214);
+    --color-gold-200: oklch(0.9 0.055 212);
+    --color-gold-300: oklch(0.84 0.09 210);
+    --color-gold-400: oklch(0.78 0.12 208);
+    --color-gold-500: oklch(0.7 0.14 206);
+    --color-gold-600: oklch(0.61 0.13 204);
+    --color-gold-700: oklch(0.52 0.11 202);
+    --color-gold-800: oklch(0.43 0.08 200);
+    --color-gold-900: oklch(0.35 0.055 198);
+
+    --color-ice-50: oklch(0.985 0.008 225);
+    --color-ice-100: oklch(0.96 0.015 225);
+    --color-ice-200: oklch(0.92 0.03 225);
+
+    --shadow-lux: 0 24px 60px -32px rgb(14 116 144 / 0.28);
+    --shadow-gold: 0 18px 40px -20px rgb(14 165 233 / 0.35);
+    --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/*
-| `btn` dan `chip` dideklarasikan sebagai utility agar bisa dikomposisikan
-| dengan @apply pada komponen di bawah.
-*/
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
-        transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-4 py-2.5 text-sm font-semibold
+        transition-all duration-300 ease-lux active:scale-[0.98]
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600
         disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 @utility chip {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600;
 }
 
 @layer components {
     .card {
-        @apply rounded-2xl border border-brand-100 bg-white shadow-sm shadow-brand-950/5
-            transition-shadow hover:shadow-md hover:shadow-brand-950/10;
+        @apply rounded-3xl border border-sky-200/80 bg-white/80 shadow-lux backdrop-blur-xl
+            transition-all duration-300 ease-lux hover:-translate-y-0.5 hover:border-sky-400/60
+            hover:shadow-[0_30px_70px_-32px_rgb(14_116_144_/_0.35)];
+    }
+
+    .glass {
+        @apply border border-sky-200/80 bg-white/75 shadow-lux backdrop-blur-2xl;
+    }
+
+    .glass-dark {
+        @apply border border-sky-200 bg-white/85 shadow-lux backdrop-blur-2xl;
+    }
+
+    .eyebrow {
+        @apply text-[10px] font-bold tracking-[0.28em] text-sky-600 uppercase;
+    }
+
+    .eyebrow-light {
+        @apply text-[10px] font-bold tracking-[0.28em] text-sky-600 uppercase;
+    }
+
+    .display {
+        @apply font-display tracking-tight;
+    }
+
+    .gold-text {
+        color: var(--color-gold-600);
+        background-image: linear-gradient(105deg, var(--color-gold-400), var(--color-gold-500) 42%, var(--color-gold-700));
+    }
+
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+        .gold-text {
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    }
+
+    .lux-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
     }
 
     .btn-primary {
-        @apply btn bg-brand-700 text-white shadow-sm shadow-brand-900/20 hover:bg-brand-800
-            focus-visible:outline-brand-800;
+        @apply btn bg-gradient-to-br from-sky-500 via-sky-600 to-sky-700 text-white shadow-lux
+            ring-1 ring-sky-300 hover:from-sky-400 hover:via-sky-500 hover:to-sky-600 hover:ring-sky-400;
+    }
+
+    .btn-gold {
+        @apply btn bg-gradient-to-br from-sky-300 via-sky-400 to-sky-500 text-sky-950 shadow-gold
+            ring-1 ring-white/70 hover:from-sky-200 hover:via-sky-300 hover:to-sky-400;
     }
 
     .btn-secondary {
-        @apply btn border border-brand-200 bg-white text-brand-800 hover:border-accent-400
-            hover:bg-accent-50 hover:text-accent-700;
+        @apply btn border border-sky-200 bg-white/80 text-sky-800 hover:border-sky-400
+            hover:bg-sky-50 hover:text-sky-950;
     }
 
     .btn-ghost {
-        @apply btn text-brand-700 hover:bg-accent-50 hover:text-accent-700;
+        @apply btn text-sky-700 hover:bg-sky-100 hover:text-sky-950;
     }
 
     .btn-danger {
-        @apply btn border border-rose-300 bg-white text-rose-700 hover:border-rose-400 hover:bg-rose-50
-            focus-visible:outline-rose-600;
+        @apply btn border border-rose-300 bg-white/80 text-rose-700 hover:border-rose-400
+            hover:bg-rose-50 focus-visible:outline-rose-500;
     }
 
     .field {
-        @apply w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-sm text-slate-900
-            placeholder:text-slate-400 focus:border-accent-500 focus:ring-2 focus:ring-accent-200
-            focus:outline-none;
+        @apply w-full rounded-xl border border-sky-200 bg-white/90 px-3.5 py-2.5 text-sm text-sky-950
+            placeholder:text-sky-500 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.9)]
+            focus:border-sky-400 focus:ring-2 focus:ring-sky-300/50 focus:outline-none
+            transition-all duration-200;
     }
 
     .label {
-        @apply mb-1.5 block text-sm font-medium text-slate-700;
+        @apply mb-1.5 block text-xs font-bold tracking-[0.12em] text-sky-800 uppercase;
     }
 
     .chip-neutral {
-        @apply chip bg-ice-100 text-slate-700;
+        @apply chip bg-sky-100 text-sky-800 ring-1 ring-sky-200;
     }
 
     .chip-brand {
-        @apply chip bg-accent-50 text-accent-700 ring-1 ring-accent-200;
+        @apply chip bg-sky-100 text-sky-800 ring-1 ring-sky-200 hover:bg-sky-200;
     }
 
     .chip-promotion {
-        @apply chip bg-accent-600 text-white shadow-sm shadow-accent-900/20;
+        @apply chip bg-gradient-to-r from-sky-400 to-sky-600 text-white shadow-gold ring-1 ring-white/70;
     }
 
     .chip-verified {
-        @apply chip bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200;
+        @apply chip bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200;
     }
 
     .chip-sold {
-        @apply chip bg-rose-50 text-rose-700 ring-1 ring-rose-200;
+        @apply chip bg-rose-100 text-rose-800 ring-1 ring-rose-200;
     }
 
     .chip-active {
-        @apply chip bg-brand-700 text-white ring-1 ring-brand-800;
+        @apply chip bg-gradient-to-r from-sky-600 to-sky-800 text-white ring-1 ring-sky-300;
     }
 
     .prose-note {
-        @apply text-sm leading-relaxed text-slate-600;
+        @apply text-sm leading-relaxed text-sky-700;
     }
 }
 
@@ -126,7 +221,7 @@
 .chat-scroll,
 .filter-scroll {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-accent-300) transparent;
+    scrollbar-color: var(--color-gold-300) transparent;
     scrollbar-gutter: stable;
 }
 
@@ -144,13 +239,13 @@
 .filter-scroll::-webkit-scrollbar-thumb {
     border: 2px solid transparent;
     border-radius: 9999px;
-    background-color: var(--color-accent-300);
+    background-color: var(--color-gold-300);
     background-clip: content-box;
 }
 
 .chat-scroll::-webkit-scrollbar-thumb:hover,
 .filter-scroll::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-accent-500);
+    background-color: var(--color-gold-500);
 }
 
 /* Pin peta mengikuti palet biru aplikasi. */
@@ -166,8 +261,8 @@
     place-items: center;
     border: 4px solid white;
     border-radius: 9999px;
-    background: var(--color-brand-700);
-    box-shadow: 0 8px 18px rgb(30 58 138 / 0.35);
+    background: var(--color-brand-800);
+    box-shadow: 0 8px 22px rgb(7 11 31 / 0.45);
 }
 
 .car-map-pin > span::after {
@@ -175,5 +270,114 @@
     height: 0.5rem;
     width: 0.5rem;
     border-radius: 9999px;
-    background: var(--color-accent-300);
+    background: var(--color-gold-300);
+}
+
+/* --- Gerak halus: progression, bukan kejutan. ---------------------------- */
+@keyframes lux-float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(0, -14px, 0) scale(1.04); }
+}
+
+@keyframes lux-shimmer {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(220%); }
+}
+
+@keyframes lux-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgb(14 165 233 / 0.45); }
+    50% { opacity: 0.85; box-shadow: 0 0 0 8px rgb(14 165 233 / 0); }
+}
+
+@keyframes lux-rise {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.orb {
+    animation: lux-float 12s var(--ease-lux) infinite;
+    will-change: transform;
+}
+
+.orb-slow {
+    animation-duration: 18s;
+    animation-delay: -6s;
+}
+
+.pulse-dot {
+    animation: lux-pulse 2.8s ease-in-out infinite;
+}
+
+.btn-gold::after,
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+    transition: transform 600ms var(--ease-lux);
+    pointer-events: none;
+}
+
+.btn-gold:hover::after,
+.btn-primary:hover::after {
+    transform: translateX(220%) skewX(-20deg);
+}
+
+.js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 700ms var(--ease-lux), transform 700ms var(--ease-lux);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.scroll-progress {
+    transform-origin: left center;
+    transform: scaleX(var(--scroll-progress, 0));
+    transition: transform 120ms linear;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .js [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+
+    .btn-gold::after,
+    .btn-primary::after {
+        display: none;
+    }
+}
+
+
+/* Paginasi Laravel memakai variant `dark:` dari vendor; selaraskan ke biru. */
+nav[role='navigation'] p {
+    color: #075985;
+}
+
+nav[role='navigation'] [aria-current='page'] > span {
+    border-color: rgb(14 165 233 / 0.6) !important;
+    background-color: rgb(14 165 233 / 0.12) !important;
+    color: #0369a1 !important;
 }

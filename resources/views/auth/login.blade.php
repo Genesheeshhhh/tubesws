@@ -15,40 +15,40 @@
                     <label for="email" class="label">Email</label>
                     <input id="email" name="email" type="email" required autofocus autocomplete="email"
                         value="{{ old('email') }}"
-                        class="field @error('email') border-rose-300 @enderror">
+                        class="field @error('email') border-rose-300/80 @enderror">
                     @error('email')
-                        <span class="mt-1 block text-xs text-rose-600">{{ $message }}</span>
+                        <span class="mt-1 block text-xs text-rose-700">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <div>
                     <label for="password" class="label">Kata sandi</label>
                     <input id="password" name="password" type="password" required autocomplete="current-password"
-                        class="field @error('password') border-rose-300 @enderror">
+                        class="field @error('password') border-rose-300/80 @enderror">
                     @error('password')
-                        <span class="mt-1 block text-xs text-rose-600">{{ $message }}</span>
+                        <span class="mt-1 block text-xs text-rose-700">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <label class="flex items-center gap-2.5 text-sm text-slate-700">
-                    <input type="checkbox" name="remember" value="1" class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                <label class="flex items-center gap-2.5 text-sm text-sky-800">
+                    <input type="checkbox" name="remember" value="1" class="size-4 rounded border-sky-300/70 text-sky-700 focus:ring-sky-400/50">
                     Ingat saya di perangkat ini
                 </label>
 
                 <button type="submit" class="btn-primary w-full">Masuk</button>
             </form>
 
-            <p class="mt-6 text-center text-sm text-slate-600">
+            <p class="mt-6 text-center text-sm text-sky-700">
                 Belum punya akun?
-                <a href="{{ route('daftar') }}" class="font-semibold text-brand-700 hover:underline">Daftar gratis</a>
+                <a href="{{ route('daftar') }}" class="font-semibold text-sky-800 hover:underline">Daftar gratis</a>
             </p>
         </div>
 
         <div class="card mt-4 border-dashed bg-brand-50/50 p-5">
-            <p class="text-xs font-semibold text-brand-900">Akun demo</p>
-            <p class="mt-1 text-xs text-slate-600">
-                Email <code class="rounded bg-white px-1 py-0.5">olx-import@localhost</code>,
-                kata sandi <code class="rounded bg-white px-1 py-0.5">password</code>.
+            <p class="text-xs font-semibold text-sky-950">Akun demo</p>
+            <p class="mt-1 text-xs text-sky-700">
+                Email <code class="rounded bg-white/75 px-1 py-0.5">olx-import@localhost</code>,
+                kata sandi <code class="rounded bg-white/75 px-1 py-0.5">password</code>.
                 Akun ini memegang seluruh 914 iklan impor.
             </p>
         </div>

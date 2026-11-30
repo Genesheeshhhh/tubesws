@@ -6,15 +6,15 @@
 <section class="card mt-6 p-6" aria-labelledby="lokasi-peta-heading">
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-            <h2 id="lokasi-peta-heading" class="text-lg font-bold tracking-tight text-slate-900">Lokasi unit</h2>
+            <h2 id="lokasi-peta-heading" class="text-lg font-bold tracking-tight text-sky-950">Lokasi unit</h2>
             <p class="prose-note mt-1">{{ $car->location }} · titik kecamatan, bukan alamat pasti.</p>
         </div>
-        <a class="text-sm font-semibold text-brand-700 hover:underline"
+        <a class="text-sm font-semibold text-sky-800 hover:underline"
            href="https://www.openstreetmap.org/search?query={{ rawurlencode($car->location.config('maps.search_suffix')) }}"
            target="_blank" rel="noopener noreferrer">Buka di OpenStreetMap →</a>
     </div>
 
-    <div id="car-map" class="mt-4 h-80 overflow-hidden rounded-xl border border-brand-100 bg-ice-100 shadow-sm shadow-brand-950/5"
+    <div id="car-map" class="mt-4 h-80 overflow-hidden rounded-xl border border-sky-200/70 bg-white/70 shadow-sm shadow-brand-950/5"
          role="region" aria-label="Peta lokasi {{ $car->location }}"
          data-location="{{ $car->location }}"
          data-search-suffix="{{ config('maps.search_suffix') }}"
@@ -22,9 +22,9 @@
          data-fallback-lng="{{ config('maps.fallback.lng') }}"
          data-zoom="{{ config('maps.zoom') }}"></div>
 
-    <p id="car-map-status" class="mt-2 text-xs text-slate-500">Menentukan titik lokasi…</p>
+    <p id="car-map-status" class="mt-2 text-xs text-sky-700">Menentukan titik lokasi…</p>
     <noscript>
-        <p class="mt-2 text-xs text-slate-500">Peta memerlukan JavaScript. Lokasi unit: {{ $car->location }}.</p>
+        <p class="mt-2 text-xs text-sky-700">Peta memerlukan JavaScript. Lokasi unit: {{ $car->location }}.</p>
     </noscript>
 </section>
 

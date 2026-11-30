@@ -13,7 +13,7 @@
     @csrf
     @method('DELETE')
 
-    <button type="submit" {{ $attributes->merge(['class' => 'text-xs font-semibold text-rose-600 hover:underline']) }}>
+    <button type="submit" {{ $attributes->merge(['class' => 'text-xs font-semibold text-rose-700 hover:underline']) }}>
         {{ $label ?? 'Hapus' }}
     </button>
 </form>

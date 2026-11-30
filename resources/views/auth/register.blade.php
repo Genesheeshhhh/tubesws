@@ -14,52 +14,52 @@
                 <div>
                     <label for="name" class="label">Nama lengkap atau nama toko</label>
                     <input id="name" name="name" type="text" required autofocus value="{{ old('name') }}"
-                        class="field @error('name') border-rose-300 @enderror">
+                        class="field @error('name') border-rose-300/80 @enderror">
                     @error('name')
-                        <span class="mt-1 block text-xs text-rose-600">{{ $message }}</span>
+                        <span class="mt-1 block text-xs text-rose-700">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <div>
                     <label for="email" class="label">Email</label>
                     <input id="email" name="email" type="email" required autocomplete="email" value="{{ old('email') }}"
-                        class="field @error('email') border-rose-300 @enderror">
+                        class="field @error('email') border-rose-300/80 @enderror">
                     @error('email')
-                        <span class="mt-1 block text-xs text-rose-600">{{ $message }}</span>
+                        <span class="mt-1 block text-xs text-rose-700">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <div>
-                    <label for="phone" class="label">Nomor telepon <span class="font-normal text-slate-400">(opsional)</span></label>
+                    <label for="phone" class="label">Nomor telepon <span class="font-normal text-sky-700">(opsional)</span></label>
                     <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="0812-3456-7890"
-                        class="field @error('phone') border-rose-300 @enderror">
+                        class="field @error('phone') border-rose-300/80 @enderror">
                     @error('phone')
-                        <span class="mt-1 block text-xs text-rose-600">{{ $message }}</span>
+                        <span class="mt-1 block text-xs text-rose-700">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <div>
                     <label for="city" class="label">Kota</label>
                     <input id="city" name="city" type="text" required list="kota-daftar" value="{{ old('city') }}"
-                        class="field @error('city') border-rose-300 @enderror">
+                        class="field @error('city') border-rose-300/80 @enderror">
                     <datalist id="kota-daftar">
                         @foreach (App\Models\Car::query()->visibleToPublic()->distinct()->orderBy('city')->pluck('city') as $city)
                             <option value="{{ $city }}"></option>
                         @endforeach
                     </datalist>
                     @error('city')
-                        <span class="mt-1 block text-xs text-rose-600">{{ $message }}</span>
+                        <span class="mt-1 block text-xs text-rose-700">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <div>
                     <label for="password" class="label">Kata sandi</label>
                     <input id="password" name="password" type="password" required autocomplete="new-password"
-                        class="field @error('password') border-rose-300 @enderror">
+                        class="field @error('password') border-rose-300/80 @enderror">
                     @error('password')
-                        <span class="mt-1 block text-xs text-rose-600">{{ $message }}</span>
+                        <span class="mt-1 block text-xs text-rose-700">{{ $message }}</span>
                     @else
-                        <span class="mt-1 block text-xs text-slate-500">Minimal 8 karakter.</span>
+                        <span class="mt-1 block text-xs text-sky-700">Minimal 8 karakter.</span>
                     @enderror
                 </div>
 
@@ -71,9 +71,9 @@
                 <button type="submit" class="btn-primary w-full">Buat akun</button>
             </form>
 
-            <p class="mt-6 text-center text-sm text-slate-600">
+            <p class="mt-6 text-center text-sm text-sky-700">
                 Sudah punya akun?
-                <a href="{{ route('masuk') }}" class="font-semibold text-brand-700 hover:underline">Masuk</a>
+                <a href="{{ route('masuk') }}" class="font-semibold text-sky-800 hover:underline">Masuk</a>
             </p>
         </div>
     </div>

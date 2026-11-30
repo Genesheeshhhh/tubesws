@@ -4,11 +4,11 @@
 
 @section('konten')
     <div class="mx-auto max-w-4xl">
-        <nav aria-label="Remah roti" class="mb-4 text-sm text-slate-500">
+        <nav aria-label="Remah roti" class="mb-4 text-sm text-sky-700">
             <ol class="flex flex-wrap items-center gap-1.5">
-                <li><a href="{{ route('iklan.saya') }}" class="hover:text-brand-700 hover:underline">Iklan saya</a></li>
+                <li><a href="{{ route('iklan.saya') }}" class="hover:text-sky-800 hover:underline">Iklan saya</a></li>
                 <li aria-hidden="true">/</li>
-                <li class="font-medium text-slate-700" aria-current="page">Pasang iklan</li>
+                <li class="font-medium text-sky-800" aria-current="page">Pasang iklan</li>
             </ol>
         </nav>
 
@@ -20,7 +20,7 @@
         </div>
 
         @if ($errors->any())
-            <div role="alert" class="mt-6 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+            <div role="alert" class="mt-6 rounded-2xl border border-rose-300/70 bg-rose-500/15 p-4 text-sm text-rose-900">
                 <p class="font-semibold">Periksa kembali isian berikut:</p>
                 <ul class="mt-2 list-disc space-y-0.5 pl-5">
                     @foreach ($errors->all() as $error)
@@ -36,14 +36,14 @@
             @include('listings._form', ['car' => new App\Models\Car, 'cities' => $cities])
 
             <div class="card p-6 sm:p-8">
-                <h2 class="text-sm font-bold text-slate-900">Foto</h2>
+                <h2 class="text-sm font-bold text-sky-950">Foto</h2>
                 <p class="prose-note mt-1">Maksimal 8 foto, 4 MB per foto, format JPG, PNG, atau WebP. Minimal satu foto wajib ada.</p>
 
                 <div class="mt-4">
                     <label for="field-photos" class="sr-only">Pilih foto</label>
                     <input id="field-photos" type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple
-                        class="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-600 file:px-3.5 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-700">
-                    <p class="mt-2 text-xs text-slate-500">Sistem membuat placeholder otomatis bila Anda memilih tidak memasang foto.</p>
+                        class="block w-full rounded-xl border border-sky-300/70 bg-white/75 px-3 py-2.5 text-sm text-sky-800 file:mr-4 file:rounded-lg file:border-0 file:bg-sky-500 file:px-3.5 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-sky-600">
+                    <p class="mt-2 text-xs text-sky-700">Sistem membuat placeholder otomatis bila Anda memilih tidak memasang foto.</p>
                 </div>
             </div>
 

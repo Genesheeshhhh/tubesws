@@ -3,6 +3,56 @@
  * listeners just remove a click for the interactions that get tedious.
  */
 
+document.documentElement.classList.add('js');
+
+// Scroll progress: a fine gold thread that shows where you are in the story.
+const progress = document.querySelector('[data-scroll-progress]');
+if (progress) {
+    let ticking = false;
+    const updateProgress = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const value = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+        progress.style.setProperty('--scroll-progress', value.toFixed(4));
+        ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateProgress);
+        }
+    }, { passive: true });
+    updateProgress();
+}
+
+// Scroll reveal: final readable state is the fallback when JS or motion is off.
+const revealTargets = document.querySelectorAll('[data-reveal]');
+if (revealTargets.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    revealTargets.forEach((element, index) => {
+        element.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 70}ms`);
+        observer.observe(element);
+    });
+} else {
+    revealTargets.forEach((element) => element.classList.add('is-visible'));
+}
+
+document.querySelectorAll('[data-back-to-top]').forEach((button) => {
+    button.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+
 // Listing gallery: clicking a thumbnail swaps the large photo.
 document.addEventListener('click', (event) => {
     const thumbnail = event.target.closest('[data-gallery-thumb]');
@@ -80,8 +130,8 @@ if (chatbot) {
     const appendMessage = (role, text) => {
         const bubble = document.createElement('div');
         bubble.className = role === 'user'
-            ? 'ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-brand-600 px-3.5 py-2.5 text-sm text-white'
-            : 'max-w-[85%] rounded-2xl rounded-bl-sm bg-ice-100 px-3.5 py-2.5 text-sm leading-relaxed text-slate-700';
+            ? 'ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-br from-sky-400 to-sky-100 px-3.5 py-2.5 text-sm text-sky-950 shadow-lux ring-1 ring-sky-400/40'
+            : 'max-w-[85%] rounded-2xl rounded-bl-sm border border-sky-200/70 bg-white/70 px-3.5 py-2.5 text-sm leading-relaxed text-sky-800 shadow-sm';
         bubble.textContent = text;
 
         messages.append(bubble);
@@ -98,7 +148,7 @@ if (chatbot) {
             const item = document.createElement('li');
             const link = document.createElement('a');
             link.href = car.url;
-            link.className = 'flex gap-3 rounded-xl border border-brand-100 bg-white p-2 transition hover:border-accent-300 hover:bg-accent-50';
+            link.className = 'flex gap-3 rounded-xl border border-sky-200/70 bg-white/75 p-2 transition hover:border-sky-400 hover:bg-sky-100';
 
             const image = document.createElement('img');
             image.src = car.image || placeholder;
@@ -114,15 +164,15 @@ if (chatbot) {
             body.className = 'min-w-0';
 
             const title = document.createElement('p');
-            title.className = 'truncate text-sm font-semibold text-slate-900';
+            title.className = 'truncate text-sm font-semibold text-sky-950';
             title.textContent = car.label;
 
             const summary = document.createElement('p');
-            summary.className = 'mt-0.5 text-xs text-slate-500';
+            summary.className = 'mt-0.5 text-xs text-sky-700';
             summary.textContent = car.summary;
 
             const price = document.createElement('p');
-            price.className = 'mt-1 text-sm font-bold text-accent-700 tabular-nums';
+            price.className = 'mt-1 text-sm font-bold text-sky-700 tabular-nums';
             price.textContent = car.price;
 
             body.append(title, summary, price);
@@ -139,7 +189,7 @@ if (chatbot) {
         const link = document.createElement('a');
         link.href = url;
         link.textContent = label;
-        link.className = 'inline-flex text-sm font-semibold text-brand-700 hover:underline';
+        link.className = 'inline-flex text-sm font-semibold text-sky-800 transition hover:text-sky-800';
 
         messages.append(link);
         scrollToBottom();
@@ -156,7 +206,7 @@ if (chatbot) {
             const button = document.createElement('button');
             button.type = 'button';
             button.dataset.chatbotSuggestion = text;
-            button.className = 'chip-brand transition hover:bg-accent-100';
+            button.className = 'chip-brand min-h-9 px-3 transition hover:border-sky-400 hover:bg-sky-100 hover:text-sky-900';
             button.textContent = text;
             suggestions.append(button);
         });
